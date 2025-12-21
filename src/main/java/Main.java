@@ -1,9 +1,14 @@
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class Main {
 
+    private static final Logger log = LogManager.getLogger(Main.class);
+
     public static void main(String[] args) throws Exception {
+        log.info("Start simulation Ippodrome");
         List<Horse> horses = List.of(
                 new Horse("Bucephalus", 2.4),
                 new Horse("Ace of Spades", 2.5),
@@ -30,5 +35,6 @@ public class Main {
                 .map(horse -> ".".repeat((int) horse.getDistance()) + horse.getName())
                 .forEach(System.out::println);
         System.out.println("\n".repeat(10));
+        log.info("Finish simulation Ippodrome");
     }
 }
